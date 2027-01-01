@@ -1,7 +1,9 @@
+ï»¿use bd1;
+go
+
  /*EJERCICIO*/
 
- if object_id ('libros') is not null
-  drop table libros;
+ drop table if exists libros;
 --Creamos la tabla:
 
  create table libros(
@@ -9,8 +11,10 @@
   titulo varchar(40) not null,
   autor varchar(20) default 'Desconocido',
   editorial varchar(20),
-  precio decimal(6,2),
+  precio decimal(6,2)
  );
+
+go
 
 --Ingresamos algunos registros:
 
@@ -23,7 +27,7 @@
  insert into libros
   values('Martin Fierro','Jose Hernandez','Emece',25.90);
  insert into libros (titulo,autor,precio)
-  values('Antología poética','Borges',25.50);
+  values('AntologÃ­a poÃ©tica','Borges',25.50);
  insert into libros (titulo,autor,precio)
   values('Java en 10 minutos','Mario Molina',45.80);
  insert into libros (titulo,autor)
@@ -31,7 +35,7 @@
  insert into libros (titulo,autor)
   values('Aprenda PHP','Mario Molina');
 
---Recuperamos los registros en los cuales esté almacenado el valor "null" en el campo "editorial":
+--Recuperamos los registros en los cuales estÃ© almacenado el valor "null" en el campo "editorial":
 
  select * from libros
   where editorial is null;

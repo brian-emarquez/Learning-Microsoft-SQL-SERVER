@@ -1,8 +1,10 @@
---Trabajamos con la tabla "libros" de una librería.
+ï»¿use bd1;
+go
+
+--Trabajamos con la tabla "libros" de una librerÃ­a.
 --Eliminamos la tabla si existe:
 
- if object_id ('libros') is not null
-  drop table libros;
+ drop table if exists libros;
 --Creamos la tabla:
 
  create table libros(
@@ -10,8 +12,10 @@
   titulo varchar(40) not null,
   autor varchar(20),
   editorial varchar(20),
-  precio decimal(6,2),
+  precio decimal(6,2)
  );
+
+go
 --Ingresamos algunos registros:
 
  insert into libros
@@ -23,7 +27,7 @@
  insert into libros
   values('Matematica estas ahi','Paenza','Siglo XXI',15);
  insert into libros (titulo,precio)
-  values('Antología poética',32);
+  values('AntologÃ­a poÃ©tica',32);
  insert into libros (titulo,autor,precio)
   values('Martin Fierro','Jose Hernandez',40);
  insert into libros (titulo,autor,precio)

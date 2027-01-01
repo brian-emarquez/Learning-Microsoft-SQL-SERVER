@@ -1,4 +1,4 @@
-### Campo con atributo identy
+### Campo con atributo identity
 
 Un campo numérico puede tener un atributo extra "identity". Los valores de un campo con este atributo genera valores secuenciales que se inician en 1 y se incrementan en 1 automáticamente.
 
@@ -8,7 +8,7 @@ Sólo puede haber un campo "identity" por tabla.
 
 Para que un campo pueda establecerse como "identity", éste debe ser entero (también puede ser de un subtipo de entero o decimal con escala 0, tipos que estudiaremos posteriormente).
 
-Para que un campo genere sus valores automáticamente, debemos agregar el atributo "identity" luego de sudefinición al crear la tabla:
+Para que un campo genere sus valores automáticamente, debemos agregar el atributo "identity" luego de su definición al crear la tabla:
 
 ```sql
  create table libros(
@@ -47,4 +47,4 @@ Un campo definido como "identity" generalmente se establece como clave primaria.
 
 Un campo "identity" no es editable, es decir, no se puede ingresar un valor ni actualizarlo.
 
-Un campo de identidad no permite valores nulos, aunque no se indique especificamente. Si ejecutamos el procedimiento "sp_columns()" veremos que en el campo "codigo" en la columna "TYPE_NAME" aparece "int identity" y en la columna "IS_NULLABLE" aparece "NO".
+Un campo de identidad no permite valores nulos, aunque no se indique específicamente. Si ejecutamos el procedimiento "sp_columns" veremos que en el campo "codigo" en la columna "TYPE_NAME" aparece "int identity" y en la columna "IS_NULLABLE" aparece "NO".

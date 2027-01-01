@@ -9,7 +9,7 @@ Por ejemplo, si tenemos creada la tabla "libros" con los campos "titulo", "autor
 
   insert into libros (titulo, autor)
   values ('El aleph','Borges');
-``` 
+```
 
 SQL Server almacenará el valor "null" en el campo "editorial", para el cual no hemos explicitado un valor.
 
@@ -21,6 +21,6 @@ Al ingresar registros debemos tener en cuenta:
 
 - podemos omitir valores para los campos que NO hayan sido declarados "not null", es decir, que permitan valores nulos (se guardará "null"); si omitimos el valor para un campo "not null", la sentencia no se ejecuta.
 
-- se DEBE omitir el valor para el campo"identity". Salvo que identity_insert este en on.
+- se DEBE omitir el valor para el campo "identity". Salvo que "identity_insert" esté en "on".
 
 - se pueden omitir valores para campos declarados "not null" siempre que tengan definido un valor por defecto con la cláusula "default" (tema que veremos a continuación).

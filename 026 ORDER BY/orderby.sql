@@ -1,6 +1,8 @@
+锘縰se bd1;
+go
+
 /* ORDER BY */
-if object_id ('libros') is not null
-  drop table libros;
+drop table if exists libros;
 
 create table libros(
   codigo int identity,
@@ -22,16 +24,16 @@ insert into libros (titulo,autor,editorial,precio)
 insert into libros (titulo,autor,editorial,precio)
   values('Alicia en el pais de las maravillas','Lewis Carroll','Planeta',15);
 
-select * from libros
+select * from libros;
 
--- Recuperamos los registros ordenados por el t韙ulo:
+-- Recuperamos los registros ordenados por el t铆tulo:
 select * from libros
  order by titulo;
 
 -- Ordenamos los registros por el campo "precio", referenciando el campo
--- por su posici髇 en la lista de selecci髇:
+-- por su posici贸n en la lista de selecci贸n:
 select titulo,autor,precio
-  from libros order by 2; -- numero de filas
+  from libros order by 3; -- n煤mero de columna en la lista de selecci贸n
 
 -- Los ordenamos por "editorial", de mayor a menor empleando "desc":
 select * from libros
@@ -45,13 +47,13 @@ select * from libros
  select * from libros
   order by titulo asc, editorial desc;
 
--- Ordenamos por un campo que no se lista en la selecci髇:
+-- Ordenamos por un campo que no se lista en la selecci贸n:
  select titulo, autor, precio
   from libros
   order by precio;
 
 -- Ordenamos por un valor calculado:
  select titulo, autor, editorial,
-        precio+(precio*0.1) as 'precio con descuento'
+        precio-(precio*0.1) as 'precio con descuento'
    from libros
-   order by 4;	
+   order by 4;

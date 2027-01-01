@@ -1,15 +1,37 @@
-Hemos aprendido que las funciones de agregado permiten realizar varios cálculos operando con conjuntos de registros.
+### Agrupar registros (group by)
 
-Las funciones de agregado solas producen un valor de resumen para todos los registros de un campo. Podemos generar valores de resumen para un solo campo, combinando las funciones de agregado con la cláusula "group by", que agrupa registros para consultas detalladas.
+Las funciones de agregado solas producen un valor de resumen para todos los registros de un campo. Con la cláusula "group by" generamos un valor de resumen por cada grupo.
 
-Queremos saber la cantidad de libros de cada editorial, podemos tipear la siguiente sentencia:
+Si queremos saber la cantidad de libros de cada editorial, podríamos repetir una consulta por editorial:
 
- select count(*) from libros
+```sql
+select count(*) from libros
   where editorial='Planeta';
-y repetirla con cada valor de "editorial":
+```
 
- select count(*) from libros
-  where editorial='Emece';
- select count(*) from libros
-  where editorial='Paidos';
- ...
+Con "group by" lo obtenemos en una sola:
+
+```sql
+select editorial, count(*)
+  from libros
+  group by editorial;
+```
+
+Todo campo de la lista de selección que no esté dentro de una función de agregado debe figurar en el "group by". Los valores "null" forman un grupo propio.
+
+El "where" filtra los registros antes de agrupar:
+
+```sql
+select editorial, count(*)
+  from libros
+  where precio<30
+  group by editorial;
+```
+
+"group by all" también muestra los grupos sin registros que cumplan el "where", pero está obsoleto. La alternativa es contar con una condición:
+
+```sql
+select editorial, count(case when precio<30 then 1 end)
+  from libros
+  group by editorial;
+```

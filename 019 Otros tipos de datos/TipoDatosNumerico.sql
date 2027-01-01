@@ -1,5 +1,7 @@
-if object_id('libros') is not null
-  drop table libros;
+﻿use bd1;
+go
+
+drop table if exists libros;
 
 create table libros(
   codigo smallint identity,
@@ -12,7 +14,7 @@ create table libros(
 
 go
 
--- Intentemos ingresar un valor fuera del rango definido, una cantidad 
+-- Intentemos ingresar un valor fuera del rango definido, una cantidad
 -- que supera el rango del tipo "tinyint", el valor 260 (genera error):
 insert into libros (titulo,autor,editorial,precio,cantidad)
   values('El aleph','Borges','Emece',25.60,260);
@@ -22,10 +24,13 @@ insert into libros (titulo,autor,editorial,precio,cantidad)
 insert into libros (titulo,autor,editorial,precio,cantidad)
   values('El aleph','Borges','Emece',250000,100);
 
--- Intentamos ingresar una cadena que SQL Server no pueda convertir a valor 
+-- Intentamos ingresar una cadena que SQL Server no pueda convertir a valor
 -- numérico en el campo "precio" (genera error):
 insert into libros (titulo,autor,editorial,precio,cantidad)
   values('Uno','Richard Bach','Planeta','a50.30',100);
+
+-- El error de conversión cancela el resto del lote; con "go" comenzamos uno nuevo:
+go
 
 -- Ingresamos una cadena en el campo "cantidad" (lo convierte a valor numérico):
 insert into libros (titulo,autor,editorial,precio,cantidad)

@@ -1,8 +1,10 @@
---Un comercio que vende artículos de computación registra los datos de 
---sus artículos en una tabla con ese nombre.
+ï»¿use bd1;
+go
 
- if object_id ('articulos') is not null
-  drop table articulos;
+--Un comercio que vende artÃ­culos de computaciÃ³n registra los datos de
+--sus artÃ­culos en una tabla con ese nombre.
+
+ drop table if exists articulos;
 
 -- Cree la tabla:
  create table articulos(
@@ -14,6 +16,8 @@
   primary key (codigo)
  );
 
+go
+
 -- Ingrese algunos registros:
  insert into articulos (nombre, descripcion, precio,cantidad)
   values ('impresora','Epson Stylus C45',400.80,20);
@@ -24,18 +28,18 @@
  insert into articulos (nombre, descripcion, precio,cantidad)
   values ('teclado','ingles Biswal',100,50);
 
--- El comercio quiere aumentar los precios de todos sus artículos en un 15%. Actualice todos los 
---precios empleando operadores aritméticos.
+-- El comercio quiere aumentar los precios de todos sus artÃ­culos en un 15%. Actualice todos los
+--precios empleando operadores aritmÃ©ticos.
 
 update articulos set precio = precio+(precio*0.15);
  select * from articulos;
 
--- Muestre todos los artículos, concatenando el nombre y la descripción de cada uno de ellos 
+-- Muestre todos los artÃ­culos, concatenando el nombre y la descripciÃ³n de cada uno de ellos
 --separados por coma.
 
 select nombre+','+descripcion from articulos;
 
--- Reste a la cantidad de todos los teclados, el valor 5, empleando el operador aritmético menos ("-")
+-- Reste a la cantidad de todos los teclados, el valor 5, empleando el operador aritmÃ©tico menos ("-")
 
 update articulos set cantidad = cantidad-5 where nombre='teclado';
 select * from articulos;

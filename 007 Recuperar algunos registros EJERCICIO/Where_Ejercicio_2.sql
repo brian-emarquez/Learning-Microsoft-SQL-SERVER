@@ -1,11 +1,15 @@
- if object_id('libros') is not null
-  drop table libros;
+﻿use bd1;
+go
+
+ drop table if exists libros;
 
  create table libros (
   titulo varchar(20),
   autor varchar(30),
   editorial varchar(15)
  );
+
+go
 
  exec sp_columns libros;
 

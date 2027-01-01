@@ -6,8 +6,9 @@ SQL Server tiene 4 tipos de operadores:
 
 1. relacionales (o de comparación)
 2. aritméticos
-3. 4. de concatenación
-lógicos.
+3. de concatenación
+4. lógicos
+
 Por ahora veremos solamente los primeros.
 
 Los operadores relacionales (o de comparación) nos permiten comparar dos expresiones, que pueden ser variables, valores de campos, etc.
@@ -24,12 +25,15 @@ Los operadores relacionales vinculan un campo con un valor para que SQL Server c
 
 Los operadores relacionales son los siguientes:
 
-=	igual <br>
-<>	distinto <br>
->	mayor <br>
-<	menor <br>
->=	mayor o igual <br>
-<=	menor o igual<br>
+| Operador | Significado |
+|:--------:|-------------|
+| `=` | igual |
+| `<>` | distinto |
+| `>` | mayor |
+| `<` | menor |
+| `>=` | mayor o igual |
+| `<=` | menor o igual |
+
 Podemos seleccionar los registros cuyo autor sea diferente de "Borges", para ello usamos la condición:
 
 ```sql
@@ -48,9 +52,9 @@ Podemos comparar valores numéricos. Por ejemplo, queremos mostrar los títulos 
 Queremos seleccionar los libros cuyo precio sea menor o igual a 30:
 
 ```sql
- select *from libros
+ select * from libros
   where precio<=30;
 ```
 Los operadores relacionales comparan valores del mismo tipo. Se emplean para comprobar si un campo cumple con una condición.
 
-No son los únicos, existen otros que veremos mas adelante.
+No son los únicos, existen otros que veremos más adelante.

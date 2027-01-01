@@ -12,7 +12,6 @@ Existe una cláusula, "where" con la cual podemos especificar condiciones para u
 ```
 La sintaxis básica y general es la siguiente:
 
-
 ```sql
  select NOMBRECAMPO1, ..., NOMBRECAMPOn
   from NOMBRETABLA
@@ -22,8 +21,7 @@ La sintaxis básica y general es la siguiente:
 Para las condiciones se utilizan operadores relacionales (tema que trataremos más adelante en detalle). El signo igual(=) es un operador relacional.
 Para la siguiente selección de registros especificamos una condición que solicita los usuarios cuya clave es igual a "River":
 
-
-```sql 
+```sql
  select nombre,clave
   from usuarios
   where clave='River';

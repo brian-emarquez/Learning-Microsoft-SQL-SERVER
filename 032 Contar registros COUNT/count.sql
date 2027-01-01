@@ -1,5 +1,7 @@
-if object_id ('libros') is not null
-  drop table libros;
+ï»¿use bd1;
+go
+
+drop table if exists libros;
 
 create table libros(
   codigo int identity,
@@ -15,7 +17,7 @@ go
 insert into libros
   values('El aleph','Borges','Emece',15.90);
 insert into libros
-  values('Antología poética','J. L. Borges','Planeta',null);
+  values('AntologÃ­a poÃ©tica','J. L. Borges','Planeta',null);
 insert into libros
   values('Alicia en el pais de las maravillas','Lewis Carroll',null,19.90);
 insert into libros
@@ -27,7 +29,7 @@ insert into libros
 insert into libros
   values('Uno','Richard Bach','Planeta',20);
 
--- Averiguemos la cantidad de libros usando la función "count()":
+-- Averiguemos la cantidad de libros usando la funciÃ³n "count()":
 select * from libros;
 select count(*)
   from libros;
@@ -38,7 +40,7 @@ select count(*)
   from libros
   where editorial='Planeta';
 
--- Contamos los registros que tienen precio (sin tener en cuenta 
+-- Contamos los registros que tienen precio (sin tener en cuenta
 -- los que tienen valor nulo),
 select * from libros;
 select count(precio)

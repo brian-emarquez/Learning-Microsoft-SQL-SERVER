@@ -1,5 +1,7 @@
-if object_id ('libros') is not null
-  drop table libros;
+﻿use bd1;
+go
+
+drop table if exists libros;
 
 create table libros(
   codigo int identity,

@@ -1,0 +1,20 @@
+# Archivos de base de datos
+*.mdf
+*.ndf
+*.ldf
+
+# Editores y Visual Studio
+.vs/
+.vscode/
+*.suo
+*.user
+[Bb]in/
+[Oo]bj/
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Secretos
+.env

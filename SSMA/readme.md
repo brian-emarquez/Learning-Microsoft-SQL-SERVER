@@ -1,15 +1,9 @@
 ## Microsoft SQL Server Migration Assistant for MySQL
 
-Descargar los siguientes Archivos
+Herramienta para migrar bases de datos de MySQL a SQL Server. Descargue los siguientes archivos:
 
-📦 Descarga SSMA - [Microsoft SQL Server Migration Assistant for MySQL](https://www.microsoft.com/en-US/download/details.aspx?id=54257)
+📦 [Microsoft SQL Server Migration Assistant for MySQL](https://www.microsoft.com/en-us/download/details.aspx?id=54257)
 
-📦 Descarga Connector/ODBC 8.1.0 - [Connector/ODBC 8.1.0](https://dev.mysql.com/downloads/connector/odbc/)
+📦 [MySQL Connector/ODBC](https://dev.mysql.com/downloads/connector/odbc/)
 
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/SSMA.png" />
-    </td>
-  </tr>
-</table>
+![SQL Server Migration Assistant](../images/SSMA.png)

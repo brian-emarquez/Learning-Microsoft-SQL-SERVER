@@ -1,41 +1,17 @@
 ### Azure Data Studio
 
-Azure Data Studio es una herramienta de base de datos multiplataforma para profesionales de datos que utilizan plataformas de datos locales y en la nube en Windows, macOS y Linux.
+> ⚠️ **Azure Data Studio se retiró el 28 de febrero de 2026** y ya no recibe actualizaciones ni correcciones de seguridad. Microsoft recomienda [Visual Studio Code](https://code.visualstudio.com/) con la [extensión MSSQL](https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql). Más información: [What's happening with Azure Data Studio](https://learn.microsoft.com/en-us/sql/tools/whats-happening-azure-data-studio).
 
-Azure Data Studio ofrece una experiencia de editor moderna con IntelliSense, fragmentos de código, integración de control de código fuente y una terminal integrada. Está diseñado pensando en el usuario de la plataforma de datos, con gráficos integrados de conjuntos de resultados de consultas y cuadros de mando personalizables. Para obtener más información sobre Azure Data Studio, visite
+El contenido siguiente se conserva como referencia.
 
-[Azure Data Studio](https://docs.microsoft.com/en-us/sql/azure-data-studio/download-azure-data-studio?view=sql-server-ver15)
+Azure Data Studio era una herramienta de base de datos multiplataforma (Windows, macOS y Linux) con IntelliSense, fragmentos de código, integración con control de código fuente y una terminal integrada.
 
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/Azure.png" />
-    </td>
-  </tr>
-</table>
+![Azure Data Studio](../images/Azure.png)
 
+_Página principal_
 
-_Descargar Azure Data Studio Windows_
+![Página principal de Azure Data Studio](../images/Homedatastudio.png)
 
-📦 Download and install Azure Data Studio [Azure Data Studio](https://docs.microsoft.com/en-us/sql/azure-data-studio/download-azure-data-studio?view=sql-server-ver15)
+_Extensiones_
 
- _Pagina Principal_
-
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/Homedatastudio.png" />
-    </td>
-  </tr>
-</table>
-
-_Extenciones_
-
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/extenciones.png" />
-    </td>
-  </tr>
-</table>
-
+![Extensiones de Azure Data Studio](../images/extenciones.png)

@@ -1,4 +1,4 @@
-select substring('Buenas tardes',7,10);
+﻿select substring('Buenas tardes',8,6);
 
 -- str
 select str(123.456,7,3);
@@ -22,8 +22,17 @@ select lower('HOLA ESTUDIAnte');
  --upper
 select upper('HOLA ESTUDIAnte');
 
---ltrim
+-- len
+select len('Hola');
+
+-- ltrim: quita los espacios de la izquierda
+select ltrim('   Hola   ');
+
+-- rtrim: quita los espacios de la derecha
 select rtrim('   Hola   ');
+
+-- trim: quita los espacios de ambos lados (SQL Server 2017 o superior)
+select trim('   Hola   ');
 
 -- replace
 select replace('xxx.sqlserver','x','w');
@@ -35,12 +44,10 @@ select reverse('Hola');
 select patindex('%Luis%', 'Jorge Luis Borges');
 
 --charindex
- select charindex('or','Jorge Luis Borges'); 
+ select charindex('or','Jorge Luis Borges');
 
 --replicate
 select replicate ('Hola',3);
 
 --space
  select 'Hola'+space(1)+'que tal';
-
-

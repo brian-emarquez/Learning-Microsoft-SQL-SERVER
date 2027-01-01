@@ -1,0 +1,8 @@
+* text=auto
+*.sql text linguist-detectable=true linguist-language=TSQL
+*.md text
+*.bak binary
+*.rar binary
+*.png binary
+*.jpg binary
+*.gif binary

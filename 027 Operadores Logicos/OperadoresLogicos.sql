@@ -1,14 +1,16 @@
+ï»¿use bd1;
+go
+
 /* Operadores Logicos */
 
-if object_id ('libros') is not null
-  drop table libros;
+drop table if exists libros;
 
 create table libros(
   codigo int identity,
   titulo varchar(40) not null,
   autor varchar(20) default 'Desconocido',
   editorial varchar(20),
-  precio decimal(6,2),
+  precio decimal(6,2)
 );
 
 go
@@ -16,7 +18,7 @@ go
 insert into libros
   values('El aleph','Borges','Emece',15.90);
 insert into libros
-  values('Antología poética','Borges','Planeta',39.50);
+  values('AntologÃ­a poÃ©tica','Borges','Planeta',39.50);
 insert into libros
   values('Java en 10 minutos','Mario Molina','Planeta',50.50);
 insert into libros
@@ -30,7 +32,7 @@ insert into libros
 insert into libros
   values('Cervantes y el quijote','Borges','Paidos',18.40);
 
--- Recuperamos los libros cuyo autor sea igual a "Borges" y 
+-- Recuperamos los libros cuyo autor sea igual a "Borges" y
 -- cuyo precio no supere los 20 pesos:
 select * from libros
   where (autor='Borges') and
@@ -45,7 +47,7 @@ select * from libros
  select * from libros
   where not editorial='Planeta';
 
--- Veamos cómo el uso de paréntesis hace que SQL Server evalúe en forma diferente
+-- Veamos cÃ³mo el uso de parÃ©ntesis hace que SQL Server evalÃºe en forma diferente
 -- ciertas consultas aparentemente iguales:
  select * from libros
   where (autor='Borges') or

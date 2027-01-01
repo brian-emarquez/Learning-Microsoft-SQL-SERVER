@@ -1,6 +1,7 @@
+ï»¿use bd1;
+go
 
-if object_id('agenda') is not null
- drop table agenda;
+drop table if exists agenda;
 
  create table agenda(
 	 apellido varchar(30),
@@ -8,6 +9,8 @@ if object_id('agenda') is not null
 	 domicilio varchar(30),
 	 telefono varchar(11)
  );
+
+go
 
   insert into agenda (apellido,nombre,domicilio,telefono)
   values ('Acosta','Alberto','Colon 123','4234567');
@@ -22,15 +25,11 @@ if object_id('agenda') is not null
 
 -- Modifique el registro cuyo nombre sea "Juan" por "Juan Jose" (1 registro afectado)
 
-update agenda set nombre = 'juan jose' where nombre = 'juan' 
-select * from agenda
+update agenda set nombre = 'Juan Jose' where nombre = 'Juan';
+select * from agenda;
 
--- Actualice los registros cuyo número telefónico sea igual a "4545454" por "4445566" 
+-- Actualice los registros cuyo nÃºmero telefÃ³nico sea igual a "4545454" por "4445566"
 --(2 registros afectados)
 
-update agenda set telefono = 4445566 where telefono = 4545454
-select * from agenda
-
-
--- Luego de cada actualización ejecute un select que muestre todos los registros de la tabla.
- select * from agenda;
+update agenda set telefono = '4445566' where telefono = '4545454';
+select * from agenda;

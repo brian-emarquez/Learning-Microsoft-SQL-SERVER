@@ -1,13 +1,15 @@
+ï»¿use bd1;
+go
+
 /* IN */
-if object_id ('libros') is not null
-  drop table libros;
+drop table if exists libros;
 
 create table libros(
   codigo int identity,
   titulo varchar(40) not null,
   autor varchar(20),
   editorial varchar(20),
-  precio decimal(6,2),
+  precio decimal(6,2)
 );
 
 go
@@ -21,7 +23,7 @@ insert into libros
 insert into libros
   values('Matematica estas ahi','Paenza','Siglo XXI',15);
 insert into libros (titulo,precio)
-  values('Antología poética',32);
+  values('AntologÃ­a poÃ©tica',32);
 insert into libros (titulo,autor,precio)
   values('Martin Fierro','Jose Hernandez',40);
 insert into libros (titulo,autor,precio)
@@ -32,5 +34,6 @@ select * from libros;
 select * from libros
   where autor in('Borges','Paenza');
 
+-- Los libros con autor "null" no aparecen: comparar con "null" nunca es verdadero:
 select * from libros
   where autor not in ('Borges','Paenza');

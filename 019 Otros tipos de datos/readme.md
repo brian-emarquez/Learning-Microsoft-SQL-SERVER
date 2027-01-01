@@ -1,158 +1,82 @@
-### Otros tipos de datos en SQL SERVER
+### Otros tipos de datos en SQL Server
 
-<p>Ya explicamos que al crear una tabla debemos elegir la estructura adecuada, esto es, definir los campos y sus tipos más precisos, según el caso.
+Al crear una tabla debemos elegir la estructura adecuada, esto es, definir los campos y sus tipos más precisos, según el caso. El tipo de dato de cada campo indica los valores permitidos para él.
 
-El tipo de dato especificado en la definición de cada campo indica los valores permitidos para cada uno de ellos.
+Hasta ahora hemos visto 3 tipos de datos: varchar, integer y float. Hay más tipos, incluso subtipos.
 
-Hasta ahora hemos visto 3 tipos de datos: varchar, integer y float. Hay más tipos, incluso, subtipos.
-</p>
+- **Texto**: letras, símbolos y dígitos con los que no se realizan operaciones matemáticas, por ejemplo, códigos de identificación, números de documento o telefónicos. Las cadenas se colocan entre comillas simples. Tipos: `char`, `nchar`, `varchar` y `nvarchar`. Los tipos `text` y `ntext` están obsoletos: use `varchar(max)` y `nvarchar(max)`.
+- **Números**: enteros, decimales exactos, decimales aproximados y monetarios.
+- **Fechas y horas**: `date`, `time`, `datetime2`, `datetimeoffset`, `datetime` y `smalldatetime`.
 
-<p>
-- `TEXTO`: Para almacenar texto usamos cadenas de caracteres.
-Las cadenas se colocan entre comillas simples. Podemos almacenar letras, símbolos y dígitos con los que no se realizan operaciones matemáticas, por ejemplo, códigos de identificación, números de documentos, números telefónicos.
-SQL Server ofrece los siguientes tipos: `char`, `nchar`, `varchar`, `nvarchar`, `text` y `ntext`.
+---
 
-- `NUMEROS`: Existe variedad de tipos numéricos para representar enteros, decimales, monedas.
-Para almacenar valores enteros, por ejemplo, en campos que hacen referencia a cantidades, precios, etc., usamos el tipo integer (y sus subtipos: tinyint, smallint y bigint).
-Para almacenar valores con decimales exactos, utilizamos: numeric o decimal (son equivalentes).
-Para guardar valores decimales aproximados: float y real. Para almacenar valores monetarios: money y smallmoney.
+### Tipo de dato (texto)
 
-- `FECHAS y HORAS`: para guardar fechas y horas SQL Server dispone de 2 tipos: datetime y smalldatetime
-</p>
+| Tipo | Uso |
+|------|-----|
+| `char(n)` | Longitud fija, hasta 8000 bytes |
+| `varchar(n)` | Longitud variable, hasta 8000 bytes, o `varchar(max)` hasta 2 GB |
+| `nchar(n)` / `nvarchar(n)` | Igual, pero en Unicode (hasta 4000 pares de bytes) |
+
+Los literales Unicode llevan el prefijo `N`: `N'texto'`.
 
 ---
 
 ### Tipo de dato (numérico)
 
-Para almacenar valores NUMERICOS SQL Server dispone de varios tipos.
+| Tipo | Rango | Bytes |
+|------|-------|:-----:|
+| `tinyint` | 0 a 255 | 1 |
+| `smallint` | -32.768 a 32.767 | 2 |
+| `int` / `integer` | -2.147.483.648 a 2.147.483.647 | 4 |
+| `bigint` | -9.223.372.036.854.775.808 a 9.223.372.036.854.775.807 | 8 |
+| `decimal(t,d)` / `numeric(t,d)` | Exacto, hasta 38 dígitos | 5 a 17 |
+| `real` | Aproximado, hasta ±3,40E+38 | 4 |
+| `float` | Aproximado, hasta ±1,79E+308 | 4 u 8 |
+| `smallmoney` | -214.748,3648 a 214.748,3647 | 4 |
+| `money` | -922.337.203.685.477,5808 a 922.337.203.685.477,5807 | 8 |
 
-Para almacenar valores ENTEROS, por ejemplo, en campos que hacen referencia a cantidades, usamos:
+**decimal o numeric (t,d)**: el primer argumento indica el total de dígitos y el segundo, la cantidad de decimales. Para almacenar valores entre -99.99 y 99.99 definimos "decimal(4,2)". Si no se indica el segundo argumento, es 0: "decimal(4)" guarda valores entre -9999 y 9999.
 
-1) integer o int: su rango es de -2000000000 a 2000000000 aprox. El tipo "integer" tiene subtipos:
-- smallint: Puede contener hasta 5 digitos. Su rango va desde –32000 hasta 32000 aprox.
-- tinyint: Puede almacenar valores entre 0 y 255.
-- bigint: De –9000000000000000000 hasta 9000000000000000000 aprox.
-
-_Para almacenar valores numéricos EXACTOS con decimales, especificando la cantidad de cifras a la izquierda y derecha del separador decimal, utilizamos:_
-
-2) decimal o numeric (t,d): Pueden tener hasta 38 digitos, guarda un valor exacto. El primer argumento indica el total de dígitos y el segundo, la cantidad de decimales.
-Por ejemplo, si queremos almacenar valores entre -99.99 y 99.99 debemos definir el campo como tipo "decimal(4,2)". Si no se indica el valor del segundo argumento, por defecto es "0". Por ejemplo, si definimos "decimal(4)" se pueden guardar valores entre -9999 y 9999
-
-El rango depende de los argumentos, también los bytes que ocupa.
 Se utiliza el punto como separador de decimales.
 
-Si ingresamos un valor con más decimales que los permitidos, redondea al más cercano; por ejemplo, si definimos "decimal(4,2)" e ingresamos el valor "12.686", guardará "12.69", redondeando hacia arriba; si ingresamos el valor "12.682", guardará "12.67", redondeando hacia abajo.
-
-
-_Para almacenar valores numéricos APROXIMADOS con decimales utilizamos:_
-
-3) float y real: De 1.79E+308 hasta 1.79E+38. Guarda valores aproximados.
-4) real: Desde 3.40E+308 hasta 3.40E+38. Guarda valores aproximados.
-
-Para almacenar valores MONETARIOS empleamos:
-
-5) money: Puede tener hasta 19 digitos y sólo 4 de ellos puede ir luego del separador decimal; entre –900000000000000.5808 aprox y 900000000000000.5807.
-
-6) smallmoney: Entre –200000.3648 y 200000.3647 aprox.
-
-
-
-<table>
-    <tr>
-        <td>Tipo</td>
-        <td>Byte de almacenamiento</td>
-    </tr>
-    <tr>
-        <td>int	</td>
-        <td>4</td>
-    </tr>
-    <tr>
-        <td>smallint</td>
-        <td>2</td>
-    </tr>
-    <tr>
-        <td>tinyint</td>
-        <td>1</td>
-    </tr>
-    <tr>
-        <td>bigint</td>
-        <td>8</td>
-    </tr>
-    <tr>
-        <td></td>
-    </tr>
-    <tr>
-        <td>decimal</td>
-        <td>2 a 17</td>
-    </tr>
-    <tr>
-        <td></td>
-    </tr>
-    <tr>
-        <td>float</td>
-        <td>4 u 8</td>
-    </tr>
-    <tr>
-        <td>real</td>
-        <td>4 u 8</td>
-    </tr>
-    <tr>
-        <td></td>
-    </tr>
-    <tr>
-        <td>money</td>
-        <td>8</td>
-    </tr>
-    <tr>
-        <td>smallmoney</td>
-        <td>4</td>
-    </tr>
-
-</table>
+Si ingresamos un valor con más decimales que los permitidos, redondea al más cercano. Con "decimal(4,2)", el valor "12.686" se guarda como "12.69" y "12.682" como "12.68".
 
 ---
 
 ### Tipo de dato (fecha y hora)
 
-Para almacenar valores de tipo FECHA Y HORA SQL Server dispone de dos tipos:
+| Tipo | Rango | Bytes |
+|------|-------|:-----:|
+| `date` | 0001-01-01 a 9999-12-31, sin hora | 3 |
+| `time` | 00:00:00 a 23:59:59.9999999 | 3 a 5 |
+| `smalldatetime` | 1900-01-01 a 2079-06-06, precisión de un minuto | 4 |
+| `datetime` | 1753-01-01 a 9999-12-31 | 8 |
+| `datetime2` | 0001-01-01 a 9999-12-31, hasta 100 nanosegundos | 6 a 8 |
+| `datetimeoffset` | Como `datetime2`, con zona horaria | 8 a 10 |
 
-1) datetime: puede almacenar valores desde 01 de enero de 1753 hasta 31 de diciembre de 9999.
+Para tablas nuevas se recomiendan `date`, `time` y `datetime2` en lugar de `datetime`.
 
-2) smalldatetime: el rango va de 01 de enero de 1900 hasta 06 de junio de 2079.
+Las fechas se ingresan entre comillas simples y se permiten como separadores "/", "-" y ".". El orden en que se interpretan depende de "dateformat":
 
-Las fechas se ingresan entre comillas simples.
-Para almacenar valores de tipo fecha se permiten como separadores "/", "-" y ".".
+| Formato | Ejemplo |
+|---------|---------|
+| mdy | 4/15/1996 |
+| myd | 4/1996/15 |
+| dmy | 15/4/1996 |
+| dym | 15/1996/4 |
+| ymd | 1996/4/15 |
+| ydm | 1996/15/4 |
 
--mdy: 4/15/96 (mes y día con 1 ó 2 dígitos y año con 2 ó 4 dígitos),<br>
--myd: 4/96/15,<br>
--dmy: 15/4/1996<br>
--dym: 15/96/4,<br>
--ydm: 96/15/4,<br>
--ydm: 1996/15/4,<br>
+Para ingresar una fecha con formato "día-mes-año":
 
-Para ingresar una fecha con formato "día-mes-año", tipeamos:
-
-``` sql
+```sql
 set dateformat dmy;
 ```
 
-El formato por defecto es "mdy".
+El formato inicial depende del idioma de la sesión; en inglés (us_english) es "mdy". Para no depender de él use el formato `'aaaammdd'`, por ejemplo `'19960415'`.
 
-Podemos ingresar una fecha, sin hora, en tal caso la hora se guarda como "00:00:00". Por ejemplo, si ingresamos '25-12-01' (año de 2 dígitos), lo mostrará así: '2001-12-25 00:00:00.000'
+En un campo `datetime`:
 
-Podemos ingresar una hora sin fecha, en tal caso, coloca la fecha "1900-01-01". Por ejemplo, si ingresamos '10:15', mostrará '1900-01-01 10:15.000'.
-
-<table>
-    <tr>
-        <td>Tipo</td>
-        <td>Byte de almacenamiento</td>
-    </tr>
-    <tr>
-        <td>adatetime	</td>
-        <td>8</td>
-    </tr>
-    <tr>
-        <td>snalldatetime</td>
-        <td>4</td>
-    </tr>
-</table>
+- si ingresamos una fecha sin hora, la hora se guarda como "00:00:00". Por ejemplo, con formato "dmy", '25-12-01' se muestra '2001-12-25 00:00:00.000'.
+- si ingresamos una hora sin fecha, se guarda la fecha "1900-01-01". Por ejemplo, '10:15' se muestra '1900-01-01 10:15:00.000'.

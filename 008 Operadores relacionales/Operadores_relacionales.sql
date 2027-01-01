@@ -1,5 +1,7 @@
-if object_id('libros') is not null
-  drop table libros;
+﻿use bd1;
+go
+
+drop table if exists libros;
 
  create table libros(
   titulo varchar(30),
@@ -7,6 +9,8 @@ if object_id('libros') is not null
   editorial varchar(15),
   precio float
  );
+
+go
 
  insert into libros (titulo,autor,editorial,precio)
   values ('El aleph','Borges','Emece',24.50);

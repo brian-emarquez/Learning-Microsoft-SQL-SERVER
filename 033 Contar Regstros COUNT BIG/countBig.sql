@@ -1,5 +1,7 @@
-if object_id ('libros') is not null
-  drop table libros;
+ï»¿use bd1;
+go
+
+drop table if exists libros;
 
 create table libros(
   codigo int identity,
@@ -10,8 +12,10 @@ create table libros(
   primary key(codigo)
 );
 
+go
+
 insert into libros values('El aleph','Borges','Emece',15.90);
-insert into libros values('Antología poética','Borges','Planeta',null);
+insert into libros values('AntologÃ­a poÃ©tica','Borges','Planeta',null);
 insert into libros values('Alicia en el pais de las maravillas','Lewis Carroll',null,19.90);
 insert into libros values('Matematica estas ahi','Paenza','Siglo XXI',15);
 insert into libros values('Martin Fierro','Jose Hernandez',default,40);

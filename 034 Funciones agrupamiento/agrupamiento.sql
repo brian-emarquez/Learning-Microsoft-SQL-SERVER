@@ -1,5 +1,7 @@
-if object_id('libros') is not null
-  drop table libros;
+Ôªøuse bd1;
+go
+
+drop table if exists libros;
 
 create table libros(
   codigo int identity,
@@ -35,23 +37,23 @@ insert into libros (titulo,autor,cantidad)
   values('PHP de la A a la Z',default,0);
 
 -- Cantidad total de libros, sumamos las cantidades de cada uno:
-select * from libros
+select * from libros;
  select sum(cantidad)
   from libros;
 
--- Para conocer cu·ntos libros tenemos de la editorial "Emece":
- select * from libros
+-- Para conocer cu√°ntos libros tenemos de la editorial "Emece":
+ select * from libros;
  select sum(cantidad)
   from libros
   where editorial='Emece';
 
--- Queremos saber cu·l es el libro m·s costoso:
- select * from libros
+-- Queremos saber cu√°l es el libro m√°s costoso:
+ select * from libros;
  select max(precio)
   from libros;
 
--- Para conocer el precio mÌnimo de los libros de "Rowling":
- select * from libros
+-- Para conocer el precio m√≠nimo de los libros de "Rowling":
+ select * from libros;
  select min(precio)
   from libros
   where autor like '%Rowling%';

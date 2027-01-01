@@ -1,8 +1,12 @@
-## Comands
+## Comandos
 
-**Contar Tablas**
+**Contar tablas de una base de datos**
 
-```
-use[database]
-SELECT Count(*) FROM information_schema.tables
+```sql
+use bd1;
+go
+
+select count(*)
+  from information_schema.tables
+  where table_type = 'BASE TABLE';
 ```

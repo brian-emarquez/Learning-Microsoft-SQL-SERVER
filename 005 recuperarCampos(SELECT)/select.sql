@@ -1,6 +1,8 @@
+﻿use bd1;
+go
+
 -- borramos la tabla libros si ya existe
-if object_id('libros') is not null
-  drop table libros;
+drop table if exists libros;
 
 -- creamos la tabla libros
 create table libros(
@@ -29,11 +31,10 @@ insert into libros (titulo,autor,editorial,precio,cantidad)
 select * from libros;
 
 -- recuperamos solo el titulo, autor y editorial de la tabla libros
-select titulo,autor,editorial from libros; 
+select titulo,autor,editorial from libros;
 
 -- recuperamos el titulo y el precio
 select titulo,precio from libros;
 
 -- recuperamos la editorial y la cantidad
-select editorial,cantidad from libros;  
-
+select editorial,cantidad from libros;

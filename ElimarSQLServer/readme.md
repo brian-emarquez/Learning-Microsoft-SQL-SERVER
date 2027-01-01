@@ -1,129 +1,56 @@
-## Eliminar SQL SERVER 
+## Eliminar SQL Server
 
-Tutorial - [Cómo desinstalar correctamente SQL Server](https://www.youtube.com/watch?v=vFwkkK6TU9o)  
+> ⚠️ Haga antes una copia de seguridad de sus bases de datos.
 
-**Desactivar SQL**
+Tutorial: [Cómo desinstalar correctamente SQL Server](https://www.youtube.com/watch?v=vFwkkK6TU9o)
 
-CONTROL + R (Ejecutar)
+### 1. Desactivar los servicios
 
-```
+Presione `Windows + R` y ejecute:
+
+```text
 services.msc
 ```
 
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/agente_sql.png" />
-    </td>
-  </tr>
-</table>
+![Servicio Agente SQL Server](../images/agente_sql.png)
 
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/sql_server.png" />
-    </td>
-  </tr>
-</table>
+![Servicio SQL Server](../images/sql_server.png)
 
+- Cambie el tipo de inicio a manual.
+- Reinicie el equipo.
 
-- Cambiar el proceso a manual
-- Reiniciar
+### 2. Desinstalar SQL Server Management Studio
 
---
+Abra el Panel de control y desinstale SQL Server Management Studio.
 
-**Eliminar SQL**
+![Desinstalar Management Studio](../images/delete_managestudio.png)
 
+![Desinstalación de Management Studio completada](../images/delete_managestudio_01.png)
 
-Abrir Panel de control
+### 3. Desinstalar Microsoft SQL Server
 
-- Desinstalar SQL Management Studio
+![SQL Server en el Panel de control](../images/delete_sqlserver_engine.png)
 
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/delete_managestudio.png" />
-    </td>
-  </tr>
+Elija Microsoft SQL Server:
 
-  <table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/delete_managestudio_01.png" />
-    </td>
-  </tr>
+![Elegir Microsoft SQL Server](../images/delete_sqlserver_engine_01.png)
 
-Se desingstalo correctamente ✔️
+Elija **Quitar**:
 
-- Eliminar el Microsoft Sql Server
->> pasos a seguir
+![Elegir Quitar](../images/delete_sqlserver_engine_02.png)
 
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/delete_sqlserver_engine.png" />
-    </td>
-  </tr>
+Seleccione todas las características:
 
-* Elegir  Microsoft Sql Server
+![Seleccionar todo](../images/delete_sqlserver_engine_03.png)
 
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/delete_sqlserver_engine_01.png" />
-    </td>
-  </tr>
+Espere la validación:
 
-* Elegir Quitar
+![Validación](../images/delete_sqlserver_engine_04.png)
 
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/delete_sqlserver_engine_02.png" />
-    </td>
-  </tr>
+Salga del asistente:
 
-* Seleccionar Todo
+![Salir](../images/delete_sqlserver_engine_05.png)
 
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/delete_sqlserver_engine_03.png" />
-    </td>
-  </tr>
+### 4. Eliminar los componentes restantes
 
-* Validacion
-
-  <table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/delete_sqlserver_engine_04.png" />
-    </td>
-  </tr>
-
-* Salir
-
-  <table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/delete_sqlserver_engine_05.png" />
-    </td>
-  </tr>
-
-* Eliminar Lo Restante
-
-<table align="center">
-  <tr>
-    <td align="center" style="padding=0;width=50%;">
-      <img align="center" style="padding=0;" src="../images/delete_sqlserver_engine_06.png" />
-    </td>
-  </tr>
-
-
-
-
-
-
-
-
-
+![Eliminar los componentes restantes](../images/delete_sqlserver_engine_06.png)

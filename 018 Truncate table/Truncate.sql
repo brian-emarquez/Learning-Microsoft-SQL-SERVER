@@ -1,5 +1,7 @@
-if object_id('libros') is not null
-  drop table libros;
+ï»¿use bd1;
+go
+
+drop table if exists libros;
 
 create table libros(
   codigo int identity,
@@ -27,7 +29,7 @@ insert into libros (titulo,autor,editorial,precio)
 insert into libros (titulo,autor,editorial,precio)
   values ('Uno','Richard Bach','Planeta',18);
 
--- Si seleccionamos todos los registros vemos que la secuencia se reinició en 1:
+-- Si seleccionamos todos los registros vemos que la secuencia se reiniciÃ³ en 1:
 select * from libros;
 
 -- Eliminemos todos los registros con "delete":
@@ -39,5 +41,5 @@ insert into libros (titulo,autor,editorial,precio)
 insert into libros (titulo,autor,editorial,precio)
   values ('Uno','Richard Bach','Planeta',18);
 
--- Seleccionamos todos los registros y vemos que la secuencia continuó:
+-- Seleccionamos todos los registros y vemos que la secuencia continuÃ³:
 select * from libros;

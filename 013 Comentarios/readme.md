@@ -1,33 +1,37 @@
-### Comntarios
+### Comentarios
 
-Trabajamos con la tabla "libros" que almacena los datos de los libros de una librería.
-Eliminamos la tabla, si existe:
+Los comentarios aclaran el código y SQL Server los ignora. Hay dos formas:
 
-```sql
- if object_id('libros') is not null
-  drop table libros;
-```
-Creamos la tabla:
+- `--` comenta hasta el final de la línea.
+- `/* ... */` comenta un bloque de una o más líneas.
+
+Trabajamos con la tabla "libros", que almacena los datos de los libros de una librería:
 
 ```sql
- create table libros(
+drop table if exists libros;
+
+create table libros(
   titulo varchar(30),
   autor varchar(20),
   editorial varchar(15)
- );
-```
-Agregamos un registro:
-```sql
- insert into libros (titulo,autor,editorial)
+);
+go
+
+insert into libros (titulo,autor,editorial)
   values ('El aleph','Borges','Emece');
 ```
-Mostramos todos los libros y agregamos un comentario de linea:
+
+Mostramos todos los libros y agregamos un comentario de línea:
 
 ```sql
- select * from libros --mostramos los registros de libros; 
-vamos a mostrar el título y autor de todos los libros y agregamos un bloque de comentarios:
+select * from libros; -- mostramos los registros de libros
+```
 
- select titulo, autor 
- /*mostramos títulos y
- nombres de los autores*/
- ```sql
+Mostramos el título y autor de todos los libros y agregamos un bloque de comentarios:
+
+```sql
+select titulo, autor
+/* mostramos títulos y
+   nombres de los autores */
+  from libros;
+```

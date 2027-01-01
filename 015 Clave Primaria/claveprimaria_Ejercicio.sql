@@ -1,9 +1,10 @@
+ï»¿use bd1;
+go
 
 --1- Elimine la tabla si existe:
- if object_id('libros') is not null
-  drop table libros;
+ drop table if exists libros;
 
---2- Créela con los siguientes campos, estableciendo como clave primaria el campo "codigo":
+--2- CrÃ©ela con los siguientes campos, estableciendo como clave primaria el campo "codigo":
  create table libros(
   codigo int not null,
   titulo varchar(40) not null,
@@ -11,6 +12,8 @@
   editorial varchar(15),
   primary key(codigo)
  );
+
+go
 
 --3- Ingrese los siguientes registros:
  insert into libros (codigo,titulo,autor,editorial)
@@ -20,9 +23,9 @@
  insert into libros (codigo,titulo,autor,editorial)
   values (3,'Aprenda PHP','Mario Molina','Nuevo Siglo');
 
-select * from libros
+select * from libros;
 
---4- Ingrese un registro con código repetido (aparece un mensaje de error)
+--4- Ingrese un registro con cÃ³digo repetido (aparece un mensaje de error)
  insert into libros (codigo,titulo,autor,editorial)
   values (2,'Alicia en el pais de las maravillas','Lewis Carroll','Planeta');
 
@@ -30,6 +33,6 @@ select * from libros
  insert into libros (codigo,titulo,autor,editorial)
   values (null,'Alicia en el pais de las maravillas','Lewis Carroll','Planeta');
 
---6- Intente actualizar el código del libro "Martin Fierro" a "1" (mensaje de error)
+--6- Intente actualizar el cÃ³digo del libro "Martin Fierro" a "1" (mensaje de error)
  update libros set codigo=1
   where titulo='Martin Fierro';

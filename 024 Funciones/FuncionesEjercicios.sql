@@ -1,5 +1,7 @@
-if object_id ('libros') is not null
-  drop table libros;
+ï»¿use bd1;
+go
+
+drop table if exists libros;
 
 create table libros(
   codigo int identity,
@@ -20,30 +22,30 @@ insert into libros
 insert into libros (titulo,autor,editorial,precio,cantidad)
   values('Alicia en el pais de las maravillas','Lewis Carroll','Emece',15,50);
 
--- Mostramos sólo los 12 primeros caracteres de los títulos de los libros y
--- sus autores, empleando la función "substring()":
+-- Mostramos sÃ³lo los 12 primeros caracteres de los tÃ­tulos de los libros y
+-- sus autores, empleando la funciÃ³n "substring()":
 select * from libros;
 select substring(titulo,1,12) as titulo
   from libros;
 
--- Mostramos sólo los 12 primeros caracteres de los títulos de los libros y
--- sus autores, ahora empleando la función "left()":
+-- Mostramos sÃ³lo los 12 primeros caracteres de los tÃ­tulos de los libros y
+-- sus autores, ahora empleando la funciÃ³n "left()":
 select left(titulo,12) as titulo
   from libros;
 
--- Mostramos los títulos de los libros y sus precios convirtiendo este último a cadena
--- de caracteres con un solo decimal, empleando la función "str":
+-- Mostramos los tÃ­tulos de los libros y sus precios convirtiendo este Ãºltimo a cadena
+-- de caracteres con un solo decimal, empleando la funciÃ³n "str":
 select titulo,
   str(precio,6,1)
   from libros;
 
--- Mostramos los títulos de los libros y sus precios convirtiendo este último a cadena
+-- Mostramos los tÃ­tulos de los libros y sus precios convirtiendo este Ãºltimo a cadena
 -- de caracteres especificando un solo argumento:
 select titulo,
   str(precio)
   from libros;
 
--- Mostramos los títulos, autores y editoriales de todos libros, al último
--- campo lo queremos en mayúsculas:
+-- Mostramos los tÃ­tulos, autores y editoriales de todos libros, al Ãºltimo
+-- campo lo queremos en mayÃºsculas:
 select titulo, autor, upper(editorial)
    from libros;

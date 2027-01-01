@@ -1,8 +1,7 @@
+﻿use bd1;
+go
 
-use bd1
-
-if object_id('usuarios') is not null
-  drop table usuarios;
+drop table if exists usuarios;
 
 create table usuarios(
   nombre varchar(20),
@@ -13,7 +12,7 @@ create table usuarios(
 go
 
 exec sp_columns usuarios;
-select * from usuarios
+select * from usuarios;
 
 insert into usuarios (nombre, clave)
   values ('juanperez','Boca');

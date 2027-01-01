@@ -1,5 +1,7 @@
-if object_id ('libros') is not null
-  drop table libros;
+ï»¿use bd1;
+go
+
+drop table if exists libros;
 
 create table libros(
   codigo int identity,
@@ -15,7 +17,7 @@ go
 insert into libros
   values('El aleph','Borges','Emece',15.90);
 insert into libros
-  values('Antología poética','J. L. Borges','Planeta',null);
+  values('AntologÃ­a poÃ©tica','J. L. Borges','Planeta',null);
 insert into libros
   values('Alicia en el pais de las maravillas','Lewis Carroll',null,19.90);
 insert into libros
@@ -30,17 +32,17 @@ select * from libros;
 select * from libros
   where autor like '%Borges%';
 
--- Seleccionamos los libros cuyos títulos comienzan con la letra "M":
+-- Seleccionamos los libros cuyos tÃ­tulos comienzan con la letra "M":
 select * from libros
   where titulo like 'M%';
 
--- Seleccionamos todos los títulos que NO comienzan con "M":
+-- Seleccionamos todos los tÃ­tulos que NO comienzan con "M":
 select * from libros
   where titulo not like 'M%';
 
--- Si queremos ver los libros de "Lewis Carroll" pero no recordamos si se escribe 
--- "Carroll" o "Carrolt", podemos emplear el comodín "_" (guión bajo) y establecer
--- la siguiente condición:
+-- Si queremos ver los libros de "Lewis Carroll" pero no recordamos si se escribe
+-- "Carroll" o "Carrolt", podemos emplear el comodÃ­n "_" (guiÃ³n bajo) y establecer
+-- la siguiente condiciÃ³n:
 select * from libros
   where autor like '%Carrol_';
 

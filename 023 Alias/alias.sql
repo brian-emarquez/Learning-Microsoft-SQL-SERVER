@@ -1,5 +1,7 @@
-if object_id('agenda') is not null
-  drop table agenda;
+﻿use bd1;
+go
+
+drop table if exists agenda;
 
 create table agenda(
   nombre varchar(30),
@@ -15,7 +17,7 @@ insert into agenda
   values('Marta Lopez','Sucre 34','4556688');
 insert into agenda
   values('Carlos Garcia','Sarmiento 1258',null);
-select * from agenda
+select * from agenda;
 
 select nombre as NombreYApellido,
   domicilio,telefono

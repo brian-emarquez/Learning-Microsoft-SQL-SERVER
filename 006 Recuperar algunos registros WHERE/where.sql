@@ -1,14 +1,16 @@
+﻿use bd1;
+go
+
 /************** Recuperar algunos registros (where) ************/
 
-if object_id('usuarios') is not null
-  drop table usuarios;
+drop table if exists usuarios;
 
 create table usuarios (
   nombre varchar(30),
   clave varchar(10)
 );
 
-go 
+go
 
 exec sp_columns usuarios;
 

@@ -40,13 +40,15 @@ Cuando "identity_insert" está en ON, las instrucciones "insert" deben explicita
 ```
 Si no se coloca un valor para el campo de identidad, la sentencia no se ejecuta y aparece un mensaje de error:
 
- insert into libros (titulo,autor, editorial)
- values ('Matematica estas ahi','Paenza','Paidos');
+```sql
+ insert into libros (titulo,autor)
+ values ('Matematica estas ahi','Paenza');
+```
+
 El atributo "identity" no implica unicidad, es decir, permite repetición de valores; por ello hay que tener cuidado al explicitar un valor porque se puede ingresar un valor repetido.
 
 Para desactivar la opción "identity_insert" tipeamos:
 
 ```sql
  set identity_insert libros off;
-Servidor de SQL Server instalad
 ```

@@ -1,5 +1,7 @@
-if object_id('libros') is not null
-  drop table libros;
+Ôªøuse bd1;
+go
+
+drop table if exists libros;
 
 create table libros(
   codigo int identity(100,2),
@@ -19,31 +21,34 @@ insert into libros (titulo,autor,precio)
 
 select * from libros;
 
--- Para saber cu·l es el valor de inicio del campo "identity" de la tabla "libros":
+-- Para saber cu√°l es el valor de inicio del campo "identity" de la tabla "libros":
 select ident_seed('libros');
+
+-- Y para saber cu√°l es el incremento:
+select ident_incr('libros');
 
 -- Si intentamos ingresar un valor para el campo "codigo" (genera error):
 insert into libros (codigo,titulo,autor,precio)
   values(106,'Martin Fierro','Jose Hernandez',25);
 
--- Para permitir ingresar un valor en un campo de identidad activamos la opciÛn "identity_insert":
+-- Para permitir ingresar un valor en un campo de identidad activamos la opci√≥n "identity_insert":
 set identity_insert libros on;
 
--- Recordemos que si "identity_insert" est· en ON, la instrucciÛn "insert" DEBE explicitar un valor:
+-- Recordemos que si "identity_insert" est√° en ON, la instrucci√≥n "insert" DEBE explicitar un valor:
 insert into libros (codigo,titulo,autor)
  values (100,'Matematica estas ahi','Paenza');
 
--- Note que ingresamos un valor de cÛdigo que ya existe; esto est· permitido porque
+-- Note que ingresamos un valor de c√≥digo que ya existe; esto est√° permitido porque
 -- el atributo "identity" no implica unicidad.
 insert into libros (codigo,titulo,autor)
  values (1,'Ilusiones','Richard Bach');
 
--- Si no se coloca un valor para el campo de identidad, 
+-- Si no se coloca un valor para el campo de identidad,
 -- la sentencia no se ejecuta y aparece un mensaje de error:
 insert into libros (titulo,autor)
  values ('Uno','Richard Bach');
 
--- Para desactivar la opciÛn "identity_insert" 
+-- Para desactivar la opci√≥n "identity_insert"
 set identity_insert libros off;
 
 -- Intentemos ingresar un valor para el campo "codigo" (genera error):

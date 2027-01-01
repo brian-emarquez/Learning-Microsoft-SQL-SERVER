@@ -1,7 +1,9 @@
-/* Null Ejerccios */
+ï»¿use bd1;
+go
 
-  if object_id('medicamentos') is not null
-   drop table medicamentos;
+/* Null Ejercicios */
+
+  drop table if exists medicamentos;
 
  create table medicamentos(
   codigo integer not null,
@@ -11,10 +13,12 @@
   cantidad integer not null
  );
 
+go
+
 exec sp_columns medicamentos;
 
 insert into medicamentos (codigo,nombre,laboratorio,precio,cantidad)
-values(1,'Sertal gotas',null,null,100); 
+values(1,'Sertal gotas',null,null,100);
 insert into medicamentos (codigo,nombre,laboratorio,precio,cantidad)
 values(2,'Sertal compuesto',null,8.90,150);
 insert into medicamentos (codigo,nombre,laboratorio,precio,cantidad)
@@ -22,12 +26,11 @@ values(3,'Buscapina','Roche',null,200);
 
 select * from medicamentos;
 
-
---Ingrese un registro con valor "0" para el precio y cadena vacía para el laboratorio:
+--Ingrese un registro con valor "0" para el precio y cadena vacÃ­a para el laboratorio:
 insert into medicamentos (codigo,nombre, laboratorio,precio,cantidad) values(4,'Bayaspirina','',0,150);
 select * from medicamentos;
 
---Ingrese un registro con valor "0" para el código y cantidad y cadena vacía para el nombre:
+--Ingrese un registro con valor "0" para el cÃ³digo y cantidad y cadena vacÃ­a para el nombre:
  insert into medicamentos (codigo,nombre,laboratorio,precio,cantidad)
   values(0,'','Bayer',15.60,0);
   select * from medicamentos;

@@ -1,7 +1,7 @@
-use bd1
+﻿use bd1;
+go
 
-if object_id('usuarios') is not null
-  drop table usuarios;
+drop table if exists usuarios;
 
 create table usuarios(
   nombre varchar(30),
@@ -21,17 +21,21 @@ insert into usuarios (nombre,clave)
 
 select * from usuarios;
 
-/* Colocar delete en la parte inicial*/
+-- Buena practica: antes de un "delete", ejecute un "select" con el mismo "where"
+-- para comprobar que registros se van a borrar.
 
 -- Eliminamos el registro cuyo nombre de usuario es "Marcelo"
-delete from usuarios where nombre = 'marcelo'
+delete from usuarios where nombre = 'Marcelo';
 
 -- Intentamos eliminarlo nuevamente (no se borra registro)
-/* Error */
+-- No es un error: el mensaje indica "0 filas afectadas"
+delete from usuarios where nombre = 'Marcelo';
 
 -- Eliminamos todos los registros cuya clave es 'Boca'
 
-delete from usuarios where clave = 'boca'
+delete from usuarios where clave = 'Boca';
+select * from usuarios;
 
--- Eliminemos todos los registros
-delete from usuarios
+-- Eliminemos todos los registros (sin "where" se vacia la tabla)
+delete from usuarios;
+select * from usuarios;

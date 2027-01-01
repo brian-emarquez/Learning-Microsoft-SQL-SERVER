@@ -1,5 +1,7 @@
-if object_id('libros') is not null
-  drop table libros;
+﻿use bd1;
+go
+
+drop table if exists libros;
 
 create table libros(
   codigo int identity,
@@ -10,6 +12,8 @@ create table libros(
   cantidad tinyint,
   primary key(codigo)
 );
+
+go
 
 insert into libros
   values('El aleph','Borges','Planeta',15,null);
@@ -47,7 +51,7 @@ select editorial, sum(precio)
   from libros
   group by editorial;
 
--- M�ximo y m�nimo valor de los libros agrupados por editorial:
+-- Máximo y mínimo valor de los libros agrupados por editorial:
 select editorial,
   max(precio) as mayor,
   min(precio) as menor
@@ -65,9 +69,15 @@ select editorial, count(*)
   where precio<30
   group by editorial;
 
+-- Nota: "group by all" está obsoleto; se muestra porque aún aparece en código antiguo.
 -- Todos los valores de editorial, incluso los que devuelven cero o "null" en la columna de agregado,
 --  debemos emplear la palabra clave "all" al lado de "group by":
 select editorial, count(*)
   from libros
   where precio<30
   group by all editorial;
+
+-- Alternativa recomendada, con el mismo resultado:
+select editorial, count(case when precio<30 then 1 end)
+  from libros
+  group by editorial;

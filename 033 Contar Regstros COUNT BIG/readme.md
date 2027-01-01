@@ -7,4 +7,3 @@ Retorna la cantidad de registros. Es similar a la función "count(*)", la difere
 "count_big(CAMPO)" retorna la cantidad de registros cuyo valor en el campo especificado entre paréntesis no es nulo.
 
 "count_big(distinct CAMPO)" retorna la cantidad de registros cuyo valor en el campo especificado no es nulo, sin considerar los repetidos.
-

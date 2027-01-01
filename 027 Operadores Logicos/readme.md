@@ -1,11 +1,9 @@
-### Operadores Logicos
+### Operadores lógicos
 
-```sql
-- and, significa "y",
-- or, significa "y/o",
-- not, significa "no", invierte el resultado
-- (), paréntesis
-```
+- `and`: significa "y"
+- `or`: significa "y/o"
+- `not`: significa "no", invierte el resultado
+- `()`: paréntesis
 
 Los operadores lógicos se usan para combinar condiciones.
 
@@ -25,4 +23,16 @@ Queremos ver los libros cuyo autor sea "Borges" y/o cuya editorial sea "Planeta"
  select * from libros
   where autor='Borges' or
   editorial='Planeta';
+```
+
+El orden de prioridad es "not", luego "and" y por último "or". Con paréntesis se cambia ese orden, por lo que estas consultas dan resultados distintos:
+
+```sql
+ select * from libros
+  where (autor='Borges') or
+  (editorial='Paidos' and precio<20);
+
+ select * from libros
+  where (autor='Borges' or editorial='Paidos') and
+  (precio<20);
 ```
