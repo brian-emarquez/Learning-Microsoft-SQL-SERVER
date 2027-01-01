@@ -23,6 +23,7 @@ Curso práctico de Transact-SQL en español: 36 lecciones cortas, de `create tab
 - [Buenas prácticas](#buenas-prácticas)
 - [Recursos](#recursos)
 - [Licencia](#licencia)
+- [Donaciones](#donaciones)
 
 ## Requisitos
 
@@ -50,10 +51,12 @@ También se pueden ejecutar desde la terminal:
 sqlcmd -S localhost -E -C -i "001 crear Base de Datos/crearbasededatos.sql"
 ```
 
+`-E` usa la autenticación de Windows y `-C` acepta el certificado del servidor local sin validarlo; no use `-C` con servidores remotos.
+
 Tenga en cuenta que:
 
 - **Cada script borra y vuelve a crear sus tablas**, así que se puede repetir. Use una instancia de práctica, no una con datos reales.
-- Algunas sentencias fallan a propósito para mostrar una restricción. Están marcadas con el comentario `(genera error)`.
+- Algunas sentencias fallan a propósito para mostrar una restricción. Un comentario lo avisa antes de cada una, por ejemplo `(genera error)`.
 
 ## Lecciones
 
@@ -77,7 +80,7 @@ Tenga en cuenta que:
 | 009 | [Operadores relacionales: ejercicio](009%20Operadores%20Relacional%20-%20Ejercicio/readme.md) | [operadoresRelacionalesEjercicio.sql](009%20Operadores%20Relacional%20-%20Ejercicio/operadoresRelacionalesEjercicio.sql) |
 | 010 | [Borrar registros (delete)](010%20Borrar%20registros%20%28delete%29/readme.md) | [BorrarDatos.sql](010%20Borrar%20registros%20%28delete%29/BorrarDatos.sql) |
 | 011 | [Actualizar registros (update)](011%20Actualizar%20Registros%20%28update%29/readme.md) | [ActializarRegistros.sql](011%20Actualizar%20Registros%20%28update%29/ActializarRegistros.sql) |
-| 012 | [Update: ejercicio](012%20Actualizar%20Registros%20%28update%29%20Ejercicio/readme.md) | — |
+| 012 | [Update: ejercicio](012%20Actualizar%20Registros%20%28update%29%20Ejercicio/readme.md) | Solución: [ActializarRegistros.sql](011%20Actualizar%20Registros%20%28update%29/ActializarRegistros.sql) |
 | 013 | [Comentarios](013%20Comentarios/readme.md) | — |
 
 ### Definir tablas
@@ -121,7 +124,7 @@ Tenga en cuenta que:
 | 033 | [Contar registros (count_big)](033%20Contar%20Regstros%20COUNT%20BIG/readme.md) | [countBig.sql](033%20Contar%20Regstros%20COUNT%20BIG/countBig.sql) |
 | 034 | [Funciones de agrupamiento](034%20Funciones%20agrupamiento/readme.md) | [agrupamiento.sql](034%20Funciones%20agrupamiento/agrupamiento.sql) |
 | 035 | [Agrupar registros (group by)](035%20Agrupar%20Registros/readme.md) | [GroupBy.sql](035%20Agrupar%20Registros/GroupBy.sql) |
-| 036 | [Tabla maestro / detalle con C#](036%20Tabla%20Maestro/readme.md) | [scripts.sql](036%20Tabla%20Maestro/scripts.sql) |
+| 036 | [Tabla maestro / detalle con C#](036%20Tabla%20Maestro/readme.md) | [scripts.sql](036%20Tabla%20Maestro/scripts.sql) · [MestroDetalle1.rar](036%20Tabla%20Maestro/MestroDetalle1.rar) |
 
 ## Material adicional
 
@@ -170,11 +173,7 @@ Las lecciones se basan en [SQL Server Ya](https://www.tutorialesprogramacionya.c
 
 | Título | Autores | Editorial | ISBN |
 |--------|---------|-----------|------|
-| [Database System Concepts](https://ucsmedu-my.sharepoint.com/:b:/g/personal/47092136_ucsm_edu_pe/ETY9gbFXu7dHo_W7F8-32LEBU8CRKAwFK0nv4yygCK1ZQg?e=Zgi7yR) | Abraham Silberschatz, Henry F. Korth, S. Sudarshan | McGraw Hill | 978-0-07-802215-9 |
-
-**Música**
-
-🎵 [Lista de SQL Server en Spotify](https://open.spotify.com/playlist/1McRBCzJzhsa7FQ12qfbsR?si=HgVrOallSAyGWk6G6la7dQ)
+| [Database System Concepts](https://www.db-book.com/) | Abraham Silberschatz, Henry F. Korth, S. Sudarshan | McGraw Hill | 978-0-07-802215-9 |
 
 ## Licencia
 
